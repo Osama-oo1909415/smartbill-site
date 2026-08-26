@@ -125,7 +125,7 @@ test("SEO metadata, AI endpoints, sitemap, robots, and OG image are present", as
 });
 
 test("existing waitlist, privacy, analytics, and motion contracts remain intact", async () => {
-  const [schema, layout, waitlistRoute, unsubscribeRoute, email, privacy, consent, analytics, preferences, styles] = await Promise.all([
+  const [schema, layout, waitlistRoute, unsubscribeRoute, email, privacy, consent, analytics, preferences, styles, page, primitives, chrome] = await Promise.all([
     readFile(new URL("../db/schema.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/layout.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/api/waitlist/route.ts", import.meta.url), "utf8"),
@@ -136,6 +136,9 @@ test("existing waitlist, privacy, analytics, and motion contracts remain intact"
     readFile(new URL("../app/analytics.ts", import.meta.url), "utf8"),
     readFile(new URL("../app/site-preferences.tsx", import.meta.url), "utf8"),
     readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+    readFile(new URL("../app/page.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/components/motion-primitives.tsx", import.meta.url), "utf8"),
+    readFile(new URL("../app/site-chrome.tsx", import.meta.url), "utf8"),
   ]);
   assert.match(layout, /<JsonLd data=\{organizationSchema\(SITE_URL\)\}/);
   assert.match(layout, /<JsonLd data=\{websiteSchema\(SITE_URL\)\}/);
@@ -158,4 +161,10 @@ test("existing waitlist, privacy, analytics, and motion contracts remain intact"
   assert.match(styles, /animation-timeline: view\(\)/);
   assert.match(styles, /offset-path:ellipse/);
   assert.match(styles, /prefers-reduced-motion:reduce/);
+  assert.match(page, /import \{ AnimatedHeading, Reveal \} from "\.\/components\/motion-primitives"/);
+  assert.match(page, /<AnimatedHeading level=\{1\}/);
+  assert.match(page, /<Reveal className="hero-actions"/);
+  assert.match(page, /<Reveal className="hero-product"/);
+  assert.match(primitives, /from "motion\/react"/);
+  assert.match(chrome, /className="skip-link" href="#main-content"/);
 });

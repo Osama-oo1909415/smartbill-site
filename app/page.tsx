@@ -3,6 +3,7 @@
 import Link from "./internal-link";
 import { trackEvent } from "./analytics";
 import { ProductStory } from "./components/product-story";
+import { AnimatedHeading, Reveal } from "./components/motion-primitives";
 import { SitePage } from "./site-chrome";
 import { useSitePreferences } from "./site-preferences";
 import { WaitlistForm } from "./waitlist-form";
@@ -149,18 +150,18 @@ export default function Home() {
         <div className="hero-grid shell">
           <div className="hero-copy">
             <div className="eyebrow-pill"><span />{t.eyebrow}</div>
-            <h1>{t.title}</h1>
-            <p className="hero-lead">{t.lead}</p>
+            <AnimatedHeading level={1} delay={0.04}>{t.title}</AnimatedHeading>
+            <Reveal className="hero-lead-reveal" delay={0.12}><p className="hero-lead">{t.lead}</p></Reveal>
             <p className="hero-best-for">{t.bestFor}</p>
             <div className="quick-steps" aria-label={t.howKicker}>{t.stepsLine.map((step, index) => <span key={step}><b>{index + 1}</b>{step}{index < 2 ? <i aria-hidden="true">→</i> : null}</span>)}</div>
-            <div className="hero-actions"><a className="button primary-button" href="#waitlist" onClick={() => trackEvent("hero_cta_click", { locale: lang, target: "waitlist" })}><span>{t.primary}</span><i aria-hidden="true">→</i></a><a className="button secondary-button" href="#how" onClick={() => trackEvent("hero_cta_click", { locale: lang, target: "how" })}>{t.secondary}</a></div>
+            <Reveal className="hero-actions" delay={0.2}><a className="button primary-button" href="#waitlist" onClick={() => trackEvent("hero_cta_click", { locale: lang, target: "waitlist" })}><span>{t.primary}</span><i aria-hidden="true">→</i></a><a className="button secondary-button" href="#how" onClick={() => trackEvent("hero_cta_click", { locale: lang, target: "how" })}>{t.secondary}</a></Reveal>
             <div className="hero-notes">{t.notes.map((note) => <span key={note}><i>✓</i>{note}</span>)}</div>
             <div className="early-access-note"><span>{t.accessStatus.label}</span><strong>{t.accessStatus.title}</strong><p>{t.accessStatus.body}</p><small>{t.privacyNote}</small></div>
           </div>
 
-          <div className="hero-product" aria-label={lang === "ar" ? "معاينة تطبيق SmartBill" : "SmartBill app preview"}>
+          <Reveal className="hero-product" delay={0.26} amount={0.18} aria-label={lang === "ar" ? "معاينة تطبيق SmartBill" : "SmartBill app preview"}>
             {lang === "ar" ? <ArabicThemeScreen className="real-app-screen" alt="واجهة SmartBill مع زر مسح OCR" /> : <img className="real-app-screen" src="/smartbill-app-screen-nav-v2-en.png" alt="SmartBill interface with OCR scan action" width="591" height="1024" />}
-          </div>
+          </Reveal>
         </div>
         <div className="hero-bottom shell">{t.ribbon.map((item, index) => <span key={item}>{item}{index < 3 ? <i /> : null}</span>)}</div>
       </section>

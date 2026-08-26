@@ -110,8 +110,8 @@ function FactRow({ label, value, index, reducedMotion }: { label: string; value:
 export function ProductStory({ lang, copy }: ProductStoryProps) {
   const reducedMotion = useReducedMotion() ?? false;
   const labels = lang === "ar"
-    ? { merchant: "المتجر", total: "الإجمالي", date: "التاريخ", category: "الفئة", extracted: "حقول مستخرجة للمراجعة", question: "سؤال طبيعي", answer: "إجابة مرتبطة بسجلاتك", local: "المعالجة محلية", reviewed: "المعلومة المراجعة", assistantQuestion: "أين زاد إنفاقي؟", assistantAnswer: "المطاعم أعلى بـ 12%" }
-    : { merchant: "Merchant", total: "Total", date: "Date", category: "Category", extracted: "Extracted fields for review", question: "Natural-language question", answer: "Answer grounded in your records", local: "Processing stays local", reviewed: "Reviewed information", assistantQuestion: "Where did I spend more?", assistantAnswer: "Dining is up 12%" };
+    ? { merchant: "المتجر", total: "الإجمالي", date: "التاريخ", category: "الفئة", extracted: "حقول مستخرجة للمراجعة", example: "بيانات توضيحية وليست بيانات مستخدم موثقة", question: "سؤال طبيعي", answer: "إجابة مرتبطة بسجلاتك", local: "المعالجة محلية", reviewed: "المعلومة المراجعة", assistantQuestion: "أين زاد إنفاقي؟", assistantAnswer: "المطاعم أعلى بـ 12%" }
+    : { merchant: "Merchant", total: "Total", date: "Date", category: "Category", extracted: "Extracted fields for review", example: "Illustrative sample data, not verified user data", question: "Natural-language question", answer: "Answer grounded in your records", local: "Processing stays local", reviewed: "Reviewed information", assistantQuestion: "Where did I spend more?", assistantAnswer: "Dining is up 12%" };
 
   return (
     <StaggerChildren className="evidence-desk">
@@ -124,6 +124,7 @@ export function ProductStory({ lang, copy }: ProductStoryProps) {
 
       <InteractiveCard className="evidence-card evidence-facts-card">
         <div className="evidence-card-meta"><b>{copy.facts.n}</b><span>{labels.extracted}</span></div>
+        <p className="evidence-example-note">{labels.example}</p>
         <div className="evidence-facts-heading"><span className="evidence-step-mark" aria-hidden="true">✓</span><div><h3>{copy.facts.title}</h3><p>{copy.facts.text}</p></div></div>
         <dl className="evidence-facts-list">
           <FactRow label={labels.merchant} value={lang === "ar" ? "مكتبة جرير" : "Jarir Bookstore"} index={0} reducedMotion={reducedMotion} />

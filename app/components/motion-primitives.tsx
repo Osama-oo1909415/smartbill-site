@@ -15,7 +15,7 @@ type MotionBaseProps = {
   delay?: number;
 };
 
-type RevealProps = MotionBaseProps & {
+type RevealProps = Omit<HTMLMotionProps<"div">, "children" | "className"> & MotionBaseProps & {
   amount?: number;
 };
 
@@ -24,12 +24,13 @@ const revealTarget = {
   y: 0,
 };
 
-export function Reveal({ children, className, delay = 0, amount = 0.2 }: RevealProps) {
+export function Reveal({ children, className, delay = 0, amount = 0.2, ...props }: RevealProps) {
   const reducedMotion = useReducedMotion() ?? false;
 
   return (
     <motion.div
       className={className}
+      {...props}
       initial={reducedMotion ? false : { opacity: 1, y: 12 }}
       whileInView={revealTarget}
       viewport={{ once: true, amount }}

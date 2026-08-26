@@ -138,5 +138,7 @@ export function SiteFooter() {
 }
 
 export function SitePage({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <><SiteHeader /><main className={className}>{children}</main><SiteFooter /></>;
+  const { lang } = useSitePreferences();
+  const skipLabel = lang === "ar" ? "الانتقال إلى المحتوى" : "Skip to content";
+  return <><a className="skip-link" href="#main-content">{skipLabel}</a><SiteHeader /><main id="main-content" className={className}>{children}</main><SiteFooter /></>;
 }
