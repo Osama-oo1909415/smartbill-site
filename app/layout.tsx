@@ -9,6 +9,7 @@ import "./globals.css";
 const siteTitle = "SmartBill | Clearer spending, privacy that stays yours";
 const verification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
 const siteDescription = "Capture receipts, review the details, and understand your spending with privacy that stays yours. صوّر فواتيرك، راجع البيانات، وافهم إنفاقك بخصوصية تبقى لك.";
+const socialImage = `${SITE_URL}/brand/og-share-1200x630.png`;
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
@@ -31,13 +32,13 @@ export const metadata: Metadata = {
       url: SITE_URL,
       locale: "en_US",
       alternateLocale: ["ar_SA"],
-      images: [{ url: `${SITE_URL}/brand/og-image-1200x630.png`, width: 1200, height: 630, type: "image/png", alt: siteTitle }],
+      images: [{ url: socialImage, width: 1200, height: 630, type: "image/png", alt: siteTitle }],
     },
     twitter: {
       card: "summary_large_image",
       title: siteTitle,
       description: siteDescription,
-      images: [`${SITE_URL}/brand/og-image-1200x630.png`],
+      images: [socialImage],
     },
     verification: verification ? { google: verification } : undefined,
 };
@@ -49,5 +50,5 @@ function localeFromCookie(value: string | undefined): SiteLanguage {
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = localeFromCookie((await cookies()).get("NEXT_LOCALE")?.value);
-  return <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-theme="light" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: preferenceScript }} /><meta property="og:image:secure_url" content={`${SITE_URL}/brand/og-image-1200x630.png`} /><meta property="og:image:type" content="image/png" /><link rel="image_src" href={`${SITE_URL}/brand/og-image-1200x630.png`} /><JsonLd data={organizationSchema(SITE_URL)} /><JsonLd data={websiteSchema(SITE_URL)} /></head><body><PreferencesProvider initialLanguage={locale}><AnalyticsConsent />{children}</PreferencesProvider></body></html>;
+  return <html lang={locale} dir={locale === "ar" ? "rtl" : "ltr"} data-theme="light" suppressHydrationWarning><head><script dangerouslySetInnerHTML={{ __html: preferenceScript }} /><meta property="og:image:secure_url" content={socialImage} /><meta property="og:image:type" content="image/png" /><link rel="image_src" href={socialImage} /><JsonLd data={organizationSchema(SITE_URL)} /><JsonLd data={websiteSchema(SITE_URL)} /></head><body><PreferencesProvider initialLanguage={locale}><AnalyticsConsent />{children}</PreferencesProvider></body></html>;
 }

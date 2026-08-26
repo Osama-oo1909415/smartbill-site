@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 export type SiteLanguage = "ar" | "en";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+const SOCIAL_IMAGE_PATH = "/brand/og-share-1200x630.png";
 
 const pageMeta = {
   "/": {
@@ -66,7 +67,7 @@ export function localizedMetadata(language: SiteLanguage, path: string): Metadat
   const copy = metadataForPath(path, language);
   const title = copy.title.replace(/^\s*SmartBill\s*\|\s*/i, "").replace(/\s*\|\s*SmartBill\s*$/i, "");
   const canonicalPath = localizedPath(path, language);
-  const socialImage = `${SITE_URL}/brand/og-image-1200x630.png`;
+  const socialImage = `${SITE_URL}${SOCIAL_IMAGE_PATH}`;
   return {
     title,
     description: copy.description,
