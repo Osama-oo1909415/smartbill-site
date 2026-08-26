@@ -67,10 +67,14 @@ export function PreferencesProvider({ children, initialLanguage = "ar" }: { chil
   const theme = themePreference === "system" ? systemTheme : themePreference;
 
   useEffect(() => {
-    setLang(savedLanguage(initialLanguage));
-    setThemePreference(savedThemePreference());
-    setSystemTheme(detectedSystemTheme());
-    setHydrated(true);
+    const syncId = window.setTimeout(() => {
+      setLang(savedLanguage(initialLanguage));
+      setThemePreference(savedThemePreference());
+      setSystemTheme(detectedSystemTheme());
+      setHydrated(true);
+    }, 0);
+
+    return () => window.clearTimeout(syncId);
   }, [initialLanguage]);
 
   useEffect(() => {

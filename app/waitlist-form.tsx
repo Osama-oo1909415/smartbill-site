@@ -40,8 +40,9 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
     const controller = new AbortController();
     fetch("/api/waitlist", { signal: controller.signal })
       .then((response) => response.ok ? response.json() : Promise.reject())
-      .then((payload: { count?: unknown }) => {
-        if (typeof payload.count === "number" && Number.isFinite(payload.count)) setWaitlistCount(payload.count);
+      .then((payload: unknown) => {
+        const count = payload && typeof payload === "object" && "count" in payload ? payload.count : undefined;
+        if (typeof count === "number" && Number.isFinite(count)) setWaitlistCount(count);
       })
       .catch(() => undefined);
     return () => controller.abort();
