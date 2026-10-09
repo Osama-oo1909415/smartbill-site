@@ -35,7 +35,7 @@ const chromeCopy = {
       privacy: "سياسة الخصوصية",
       terms: "شروط الاستخدام",
     },
-    status: "SmartBill في مرحلة الوصول المبكر — لا توجد ادعاءات استخدام أو آراء مختلقة.",
+    status: "قريباً. صُمّم لتفاصيل الحياة اليومية.",
   },
   en: {
     nav: [
@@ -66,7 +66,7 @@ const chromeCopy = {
       privacy: "Privacy policy",
       terms: "Terms of use",
     },
-    status: "SmartBill is in early access — no invented usage claims or testimonials.",
+    status: "Coming soon. Made for the everyday.",
   },
 } as const;
 
@@ -138,5 +138,5 @@ export function SiteFooter() {
 }
 
 export function SitePage({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <><SiteHeader /><main className={className}>{children}</main><SiteFooter /></>;
+  return <><a className="site-skip-link" href="#main-content">{ /* Both languages remain available before hydration. */ }Skip to content / انتقل إلى المحتوى</a><SiteHeader /><main id="main-content" tabIndex={-1} className={className}>{children}</main><SiteFooter /></>;
 }
