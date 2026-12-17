@@ -38,6 +38,7 @@ const policy = {
     ["تحليلات الموقع", [
       "يستخدم موقع SmartBill Google Analytics فقط بعد موافقتك لقياس الزيارات وفهم استخدام الصفحات وتحسين الموقع. قد تعالج Google بيانات التصفح والجهاز وفق سياساتها الخاصة.",
       "لا نرسل إلى Google Analytics سجلاتك المالية أو صور الإيصالات أو محتوى المساعد.",
+      "إذا كان متصفحك يرسل إشارة Global Privacy Control، نعتبرها رفضًا للتحليلات: لا يُحمَّل Google Analytics ولا نسألك مرة أخرى، إلا إذا غيّرت اختيارك بنفسك من إعدادات الخصوصية في الموقع.",
     ]],
     ["الاحتفاظ والمشاركة", [
       "تبقى سجلاتك في تخزينك المشفّر (على جهازك أو في حسابك السحابي الخاص) حتى تحذفها أنت أو تحذف حسابك. لا يبيع SmartBill بياناتك الشخصية أبداً، ولا يشاركها مع المعلنين أو أي جهة خارجية لأغراض تسويقية.",
@@ -78,6 +79,7 @@ const policy = {
     ["Website analytics", [
       "The SmartBill website loads Google Analytics only after you grant analytics consent to measure visits, understand page usage, and improve the site. Google may process browsing and device data under its own policies.",
       "We do not send financial records, receipt images, or assistant content to Google Analytics.",
+      "If your browser sends a Global Privacy Control signal, we treat it as declining analytics: Google Analytics does not load and we do not ask again, unless you change the choice yourself in the site's privacy settings.",
     ]],
     ["Retention and sharing", [
       "Your records remain in your encrypted storage (on your device or in your private cloud account) until you delete them or delete your account. SmartBill never sells your personal data and does not share it with advertisers or any third party for marketing purposes.",

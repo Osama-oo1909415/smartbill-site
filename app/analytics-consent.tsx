@@ -29,8 +29,13 @@ export function AnalyticsConsent() {
       setOpen(true);
     };
     window.addEventListener(OPEN_ANALYTICS_PREFERENCES_EVENT, listener);
+    // Global Privacy Control: a browser that already says "do not track or
+    // sell" gets no analytics and no banner asking again. An explicit choice
+    // the visitor made here still wins.
+    const gpc = (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
     const syncId = window.setTimeout(() => {
       if (saved === "granted" || saved === "denied") setConsent(saved);
+      else if (gpc) setConsent("denied");
       setHydrated(true);
     }, 0);
     return () => {

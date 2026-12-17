@@ -32,6 +32,20 @@ test("public pages are reachable directly without locale redirect chains", async
   }
 });
 
+test("old and guessed paths redirect permanently instead of returning 404", async () => {
+  for (const [path, target] of [
+    ["/privacy", "/privacy-policy"],
+    ["/en/privacy", "/en/privacy-policy"],
+    ["/support", "/contact"],
+    ["/ar/download", "/ar"],
+    ["/index.html", "/"],
+  ]) {
+    const response = await render(path);
+    assert.equal(response.status, 308, path);
+    assert.equal(new URL(response.headers.get("location") ?? "", "http://localhost").pathname, target, path);
+  }
+});
+
 test("the removed off-topic guide is unavailable in both locales", async () => {
   for (const path of ["/ar/guides/audience-response-systems", "/en/guides/audience-response-systems"]) {
     assert.equal((await render(path)).status, 404, path);
