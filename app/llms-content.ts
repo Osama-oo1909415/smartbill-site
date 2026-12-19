@@ -36,7 +36,7 @@ SmartBill is not yet available in Google Play or the App Store. The public waitl
 
 ## Privacy model
 
-Receipt reading and local calculations are intended to stay on the device. Sign-in, optional backup or sync, and Gmail import are separate choices rather than prerequisites for the basic local workflow. Extracted values remain reviewable before they become saved transactions. Visitors should read the [privacy policy](${link("/en/privacy-policy")}) for the current implementation and retention details.
+Receipt reading and local calculations are intended to stay on the device. The app currently requires an account. Cloud backup of records and receipt images is off until the user turns it on, and Gmail import is a separate choice. Extracted values remain reviewable before they become saved transactions. Visitors should read the [privacy policy](${link("/en/privacy-policy")}) for the current implementation and retention details.
 
 ## Main pages
 

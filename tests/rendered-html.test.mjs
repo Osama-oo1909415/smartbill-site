@@ -164,10 +164,12 @@ test("existing waitlist, privacy, analytics, and motion contracts remain intact"
   assert.match(analytics, /ANALYTICS_CONSENT_KEY/);
   assert.match(consent, /hydrated/);
   assert.match(consent, /localStorage\.setItem\(ANALYTICS_CONSENT_KEY/);
-  assert.match(consent, /Google Analytics loads only after you allow it/);
-  assert.match(consent, /waitlist form start\/success/);
-  assert.match(consent, /measurement cookies/);
-  assert.match(consent, /We do not send your email address/);
+  // The banner is two short lines (audit T11); the full detail moved to the privacy policy it links to.
+  assert.match(consent, /Google Analytics counts visits only if you allow it\. No email or money data\./);
+  assert.match(consent, /href="\/privacy-policy"/);
+  assert.match(privacy, /waitlist form start and success/);
+  assert.match(privacy, /measurement cookies/);
+  assert.match(privacy, /do not send your email address/);
   assert.match(preferences, /prefers-color-scheme/);
   assert.match(styles, /animation-timeline: view\(\)/);
   assert.match(styles, /offset-path:ellipse/);

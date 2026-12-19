@@ -1,6 +1,7 @@
 "use client";
 
 import Script from "next/script";
+import Link from "./internal-link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ANALYTICS_CONSENT_KEY, OPEN_ANALYTICS_PREFERENCES_EVENT } from "./analytics";
 import { useSitePreferences } from "./site-preferences";
@@ -102,9 +103,10 @@ export function AnalyticsConsent() {
     setOpen(false);
   }
 
+  // Two short lines on a phone (audit T11): the full detail lives in the privacy policy.
   const copy = lang === "ar"
-    ? { title: "اختيارات الخصوصية", body: "التحليلات اختيارية. لا نفعّل Google Analytics إلا بعد موافقتك. عند السماح، نقيس زيارات الصفحات وتفاعل الأزرار وبدء التسجيل ونجاحه، مع اللغة وبعض بيانات المتصفح، وقد تستخدم Google ملفات تعريف ارتباط للقياس وفق سياستها؛ لا نرسل بريدك الإلكتروني أو سجلاتك المالية أو صور فواتيرك أو محتوى المساعد إلى التحليلات. نحفظ البيانات التي ترسلها فقط عند إرسال نموذج قائمة الانتظار أو التواصل؛ ويُستخدم بريد القائمة لتحديثات الإطلاق.", allow: "السماح بتحليلات الموقع", deny: "المتابعة دون تحليلات" }
-    : { title: "Privacy choices", body: "Analytics are optional. Google Analytics loads only after you allow it. If enabled, we measure page visits, button interactions, and waitlist form start/success, along with language and basic browser data. Google may use measurement cookies under its own policy. We do not send your email address, financial records, receipt images, or assistant content to Analytics. We store the information you submit through the waitlist or contact form; waitlist email is used for launch updates.", allow: "Allow website analytics", deny: "Continue without analytics" };
+    ? { title: "السماح بتحليلات الموقع؟", body: "يعدّ Google Analytics الزيارات فقط إذا سمحت. بلا بريد ولا بيانات مالية.", details: "التفاصيل", allow: "السماح", deny: "لا، شكراً" }
+    : { title: "Allow site analytics?", body: "Google Analytics counts visits only if you allow it. No email or money data.", details: "Details", allow: "Allow", deny: "No thanks" };
 
   return <>
     {consent === "granted" ? <>
@@ -112,7 +114,7 @@ export function AnalyticsConsent() {
       <Script id="google-analytics" strategy="afterInteractive">{`window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', '${GOOGLE_ANALYTICS_ID}');`}</Script>
     </> : null}
     {dialogOpen ? <aside ref={dialogRef} className="analytics-consent" role="dialog" aria-modal="true" aria-labelledby={dialogTitleId} tabIndex={-1}>
-      <div><strong id={dialogTitleId}>{copy.title}</strong><p>{copy.body}</p></div>
+      <p><strong id={dialogTitleId}>{copy.title}</strong> {copy.body} <Link href="/privacy-policy">{copy.details}</Link></p>
       <div className="analytics-consent-actions"><button type="button" className="button secondary-button" onClick={() => choose("denied")}>{copy.deny}</button><button type="button" className="button primary-button" onClick={() => choose("granted")}>{copy.allow}</button></div>
     </aside> : null}
   </>;

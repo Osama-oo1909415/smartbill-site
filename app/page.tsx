@@ -30,12 +30,12 @@ const copy = {
       ["Feel at home in either language.", "Arabic and English, thoughtfully arranged for the way you read."],
     ],
     privacyLabel: "PERSONAL MEANS PERSONAL", privacyTitle: "Your finances don’t need an audience.",
-    privacyText: "Receipt processing happens on your device. Your local records are encrypted, and you choose whether to enable cloud sync.",
+    privacyText: "Receipt processing happens on your device. Your local records are encrypted, and cloud backup stays off until you turn it on.",
     privacyLink: "Read how your data is handled", privacyNotes: ["Processed on your device", "Reviewed by you", "Sync is your choice"],
     faqLabel: "GOOD TO KNOW", faqs: [
       ["Can I download SmartBill today?", "Not yet. SmartBill is in early access and isn’t available in app stores. Join the waitlist for launch updates."],
       ["Do I check a receipt before it’s saved?", "Yes. Extracted details become an editable draft. You review and confirm before saving the transaction."],
-      ["Does everything stay on my phone?", "Receipt processing and encrypted local records stay on your device. Sign-in, optional cloud sync, and Gmail import involve separate services. Our privacy policy explains the details."],
+      ["Does everything stay on my phone?", "Receipt processing and encrypted local records stay on your device until you turn on backup. The account you sign in with, voice input when your phone has no on-device Arabic, and Gmail import use separate services. Our privacy policy explains the details."],
     ],
     waitLabel: "LET’S MAKE ROOM FOR CLARITY", waitTitle: "A fresh start for\nyour receipts.", waitText: "Be among the first to try SmartBill. Leave your email and we’ll let you know when it’s ready.",
   },
@@ -60,12 +60,12 @@ const copy = {
       ["بلغتك، كما تحب.", "العربية والإنجليزية، بتصميم يراعي اتجاه قراءتك."],
     ],
     privacyLabel: "لأنها أمورك الشخصية", privacyTitle: "أموالك لا تحتاج إلى جمهور.",
-    privacyText: "تُعالج الفواتير على جهازك. سجلاتك المحلية مشفّرة، وأنت تختار تفعيل المزامنة السحابية.",
+    privacyText: "تُعالج الفواتير على جهازك. سجلاتك المحلية مشفّرة، والنسخ الاحتياطي السحابي متوقف حتى تفعّله.",
     privacyLink: "اعرف كيف نتعامل مع بياناتك", privacyNotes: ["المعالجة على جهازك", "المراجعة بيدك", "المزامنة باختيارك"],
     faqLabel: "قبل أن تبدأ", faqs: [
       ["هل يمكنني تحميل SmartBill الآن؟", "ليس بعد. SmartBill في مرحلة الوصول المبكر ولم يُطرح في المتاجر. انضم لقائمة الانتظار لتصلك أخبار الإطلاق."],
       ["هل أراجع الفاتورة قبل حفظها؟", "نعم. تظهر التفاصيل المستخرجة كمسودة قابلة للتعديل. تراجعها وتؤكدها قبل حفظ المعاملة."],
-      ["هل يبقى كل شيء على هاتفي؟", "تبقى معالجة الفواتير والسجلات المحلية المشفّرة على جهازك. أما تسجيل الدخول والمزامنة الاختيارية واستيراد Gmail فتستخدم خدمات منفصلة. تجد التفاصيل في سياسة الخصوصية."],
+      ["هل يبقى كل شيء على هاتفي؟", "تبقى معالجة الفواتير والسجلات المحلية المشفّرة على جهازك حتى تفعّل النسخ الاحتياطي. أما الحساب المطلوب لتسجيل الدخول، والإدخال الصوتي عندما لا يدعم هاتفك العربية محلياً، واستيراد Gmail فتستخدم خدمات منفصلة. تجد التفاصيل في سياسة الخصوصية."],
     ],
     waitLabel: "مساحة أكبر للوضوح", waitTitle: "بداية جديدة\nلفواتيرك.", waitText: "كن من أوائل من يجرّبون SmartBill. اترك بريدك وسنخبرك عندما يصبح جاهزاً.",
   },
@@ -83,7 +83,9 @@ export default function Home() {
             <p className="landing-eyebrow">{t.eyebrow}</p>
             <LandingTitle lines={t.headline} />
             <p className="landing-lead">{t.lead}</p>
-            <div className="landing-actions"><Link className="landing-button" href="/#waitlist" onClick={() => trackEvent("hero_cta_click", { locale: lang, target: "waitlist" })}>{t.cta}<span aria-hidden="true">{arrow}</span></Link><Link className="landing-underlink" href="/#how" onClick={() => trackEvent("hero_cta_click", { locale: lang, target: "how" })}>{t.secondary}</Link></div>
+            {/* The email field sits in the hero: on a phone the bottom form was ~11,000 px down (audit T11). */}
+            <div className="landing-hero-form"><WaitlistForm compact /></div>
+            <div className="landing-actions"><Link className="landing-underlink" href="/#how" onClick={() => trackEvent("hero_cta_click", { locale: lang, target: "how" })}>{t.secondary}</Link></div>
             <p className="landing-availability">{t.availability}</p>
           </div>
           <ProductPreview lang={lang} caption={t.imageCaption} note={t.imageNote} />

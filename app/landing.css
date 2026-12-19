@@ -288,3 +288,13 @@ html[dir="rtl"] .hero-photo-tile { transform: rotate(12deg); }
   .story-report-note { margin-top: 15px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { .story-panel { transition: none; } }
+
+/* Hero email field (audit T11): readable on the blue hero. */
+.landing-hero-form { max-width: 560px; margin-top: 30px; }
+.landing-hero .waitlist-form input { border-color: rgba(255, 255, 255, .5); }
+.landing-hero .waitlist-form button { background: #fff; color: var(--landing-accent); font-weight: 700; }
+.landing-hero .form-consent { color: rgba(255, 255, 255, .82); }
+.landing-hero .form-consent a { color: #fff; }
+.landing-hero .form-message.success-message { color: #fff; }
+.landing-hero .landing-actions { margin-top: 18px; }
+html[data-theme="dark"] .landing-hero .waitlist-form button { background: #fff; color: #12305f; }

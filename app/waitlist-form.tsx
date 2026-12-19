@@ -37,6 +37,8 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
   };
 
   useEffect(() => {
+    // The hero copy of the form skips the count; the full form lower down shows it.
+    if (compact) return;
     const controller = new AbortController();
     fetch("/api/waitlist", { signal: controller.signal })
       .then((response) => response.ok ? response.json() : Promise.reject())
@@ -46,7 +48,7 @@ export function WaitlistForm({ compact = false }: { compact?: boolean }) {
       })
       .catch(() => undefined);
     return () => controller.abort();
-  }, []);
+  }, [compact]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
